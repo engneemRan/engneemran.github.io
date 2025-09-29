@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رسالة غامضة | A Mysterious Letter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel&display=swap" rel="stylesheet" />
+  <style>
+  
+  body {
+    background-color: #e8e0c8;
+    color: #3a3226;
+    font-family: 'Amiri', serif;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    background-image: 
+      url('https://www.transparenttextures.com/patterns/old-paper.png'),
+      url('https://www.transparenttextures.com/patterns/rice-paper-3.png');
+    background-blend-mode: multiply;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(210,180,140,0.3) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(169,148,116,0.3) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .lang-en body { direction: ltr; }
+  .lang-ar body { direction: rtl; }
+
+  .mystic-box {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 40px 30px;
+    background-color: rgba(235, 225, 200, 0.85);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1), 0 0 100px rgba(210,180,140,0.4) inset;
+    position: relative;
+    border-radius: 2px;
+    transform: rotate(0.5deg);
+    border: none;
+  }
+
+  .mystic-box::before {
+    content: "";
+    position: absolute;
+    top: 10px; bottom: 10px; left: 10px; right: 10px;
+    border: 1px solid rgba(120,90,70,0.2);
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  .mystic-text {
+    font-size: 22px;
+    line-height: 2.2;
+    margin-bottom: 40px;
+    text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+    position: relative;
+  }
+
+  .lang-en .mystic-text,
+  .lang-en #thinking-sequence,
+  .lang-en .popup p {
+    font-family: 'Cinzel', serif;
+  }
+
+  .magic-button {
+    display: inline-block;
+    background: linear-gradient(to bottom, #790b25, #890b22);
+    color: #f5f0e5;
+    padding: 14px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid rgba(120,90,70,0.4);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2), 0 0 0 1px rgba(120,90,70,0.3);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    font-family: inherit;
+    transition: all 0.3s ease;
+  }
+
+  .magic-button:hover {
+    background: linear-gradient(to bottom, #9f0030, #9f033a);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3), 0 0 0 1px rgba(120,90,70,0.5);
+  }
+
+  #thinking-sequence {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    height: 40px;
+    font-size: 24px;
+    color: #5a4a3a;
+    margin-top: 30px;
+    text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+  }
+
+  .popup {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(235, 225, 200, 0.95);
+    color: #3a3226;
+    padding: 40px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(120,90,70,0.2), 0 0 100px rgba(210,180,140,0.4) inset;
+    border-radius: 2px;
+    z-index: 1000;
+    width: 90%;
+    max-width: 450px;
+    max-height: 80vh;
+    overflow-y: auto;
+    text-align: center;
+    transform-origin: center;
+  }
+
+  .popup.show {
+    opacity: 1;
+    display: block;
+  }
+
+  .popup::before {
+    content: "";
+    position: absolute;
+    top: 10px; bottom: 10px; left: 10px; right: 10px;
+    border: 1px solid rgba(120,90,70,0.2);
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  .popup p {
+    font-size: 20px;
+    line-height: 2;
+    margin: 0 0 20px 0;
+    text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+  }
+
+  .popup a {
+    color: #5a4a3a;
+    text-decoration: underline;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .close-btn {
+    margin-top: 20px;
+    background-color: #790b25;
+    color: #f5f0e5;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid rgba(120,90,70,0.4);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .close-btn:hover {
+    background-color: #a67c52;
+  }
+
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #790b25;
+    color: #f5f0e5;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 1100;
+    border: 1px solid rgba(120,90,70,0.4);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+  }
+
+  .burn-mark {
+    position: absolute;
+    background: radial-gradient(ellipse at center, rgba(120,90,70,0.1) 0%, rgba(120,90,70,0) 70%);
+    pointer-events: none;
+  }
+
+  .burn-mark-1 {
+    width: 150px;
+    height: 150px;
+    top: -50px;
+    right: -50px;
+  }
+
+  .burn-mark-2 {
+    width: 100px;
+    height: 100px;
+    bottom: -30px;
+    left: -30px;
+  }
+
+  .ink-stain {
+    position: absolute;
+    background: url('https://www.transparenttextures.com/patterns/black-paper.png');
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .ink-stain-1 {
+    width: 200px;
+    height: 100px;
+    top: 20px;
+    left: 20px;
+    transform: rotate(15deg);
+  }
+
+  .ink-stain-2 {
+    width: 150px;
+    height: 80px;
+    bottom: 30px;
+    right: 30px;
+    transform: rotate(-10deg);
+  }
+
+  @media (max-width: 768px) {
+    .mystic-box {
+      margin: 20px;
+      padding: 30px 20px;
+    }
+
+    .popup {
+      padding: 30px 20px;
+      width: 95%;
+    }
+
+    .popup p {
+      font-size: 18px;
+    }
+  }
+</style>
+</head>
+<body class="lang-ar">
+
+  <button class="lang-toggle" onclick="toggleLang()">English</button>
+
+  <div class="mystic-box">
+    <div class="burn-mark burn-mark-1"></div>
+    <div class="burn-mark burn-mark-2"></div>
+    <div class="ink-stain ink-stain-1"></div>
+    <div class="ink-stain ink-stain-2"></div>
+    
+    <p class="mystic-text" id="main-text">
+      ادّعى كثيرٌ من الناس، منذ قديم الأزمان، أنهم عالمون بما يدور في خلد الإنسان.<br>
+      كلٌّ منهم يتبنّى علمًا أو دَجلًا؛ فقد يكون أحدهم دارسًا لوجوه الناس وحركاتهم،<br>
+      وقد يكون الآخر عليمًا بهم لكثرة مجالستهم.<br>
+      وأما الدجّال، فيجزم بأنه مطّلع على الغيب، وهو كاذب.<br><br>
+      أما أنا، فلا أراك، ولا أعرفك، ولستُ دجّالة.<br>
+      لكني أقدّم لك تجربةً مجانيةً خاصّة، والحُكم لك.<br><br>
+      فإن كنتَ شجاعًا...
+    </p>
+
+    <button class="magic-button" onclick="showPopup()">اضغط هذا الزر</button>
+    <div id="thinking-sequence"></div>
+  </div>
+
+  <div id="popup" class="popup">
+    <p id="popup-text">
+      تساءلت عني... أهي جديرة بالعمل؟<br><br>
+      لكن دعني أذكّرك، أنك لم تصل إلى هنا صدفة.<br>
+      شيء في هذه السطور أثار اهتمامك.<br><br>
+      فهل هو الفضول المحض؟ أم الفطنة؟<br>
+      كلاهما يدل على حُسن اختيارك.<br>
+      دونك حسابي<br><br>
+      — <a href="https://www.linkedin.com/in/raneem-alharbi-8a711a294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">رنيم الحربي</a>
+    </p>
+    <button class="close-btn" onclick="hidePopup()">أغلق</button>
+  </div>
+
+  <script>
+    const texts = {
+      ar: {
+        main: `ادّعى كثيرٌ من الناس، منذ قديم الأزمان، أنهم عالمون بما يدور في خلد الإنسان.<br>
+        كلٌّ منهم يتبنّى علمًا أو دَجلًا؛ فقد يكون أحدهم دارسًا لوجوه الناس وحركاتهم،<br>
+        وقد يكون الآخر عليمًا بهم لكثرة مجالستهم.<br>
+        وأما الدجّال، فيجزم بأنه مطّلع على الغيب، وهو كاذب.<br><br>
+        أما أنا، فلا أراك، ولا أعرفك، ولستُ دجّالة.<br>
+        لكني أقدّم لك تجربةً مجانيةً خاصّة، والحُكم لك.<br><br>
+        فإن كنتَ شجاعًا...`,
+        popup: `تساءلت عني... أهي جديرة بالعمل؟<br><br>
+        لكن دعني أذكّرك، أنك لم تصل إلى هنا صدفة.<br>
+        شيء في هذه السطور أثار اهتمامك.<br><br>
+        فهل هو الفضول المحض؟ أم الفطنة؟<br>
+        كلاهما يدل على حُسن اختيارك.<br>
+        دونك حسابي<br><br>
+        — <a href="https://www.linkedin.com/in/raneem-alharbi-8a711a294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">رنيم الحربي</a>`,
+        button: 'اضغط هذا الزر',
+        close: 'أغلق',
+        toggle: 'English'
+      },
+      en: {
+        main: `Many have long claimed, since the dawn of time, to know what lies within the hearts of men.<br>
+        Each clings to a truth or a delusion.<br>
+        One may have studied the faces and movements of people,<br>
+        Another may know them well, having spent a lifetime in their company.<br>
+        And then there is the deceiver who swears he sees the unseen,<br>
+        But he is a liar, claiming knowledge of the unknowable.<br><br>
+        As for me, I claim none of these titles.<br>
+        I do not see you. I do not know you.<br>
+        And I am no prophetess.<br><br>
+        But I offer you a private experience, freely and without deceit.<br>
+        The judgment is yours.<br><br>
+        If you are brave enough…`,
+        popup: `Perhaps you wondered… is she truly fit for the role?<br><br>
+        But allow me to remind you<br>
+        you did not arrive here by mere chance.<br>
+        Something in these lines stirred your attention.<br><br>
+        Was it simple curiosity?<br>
+        Or was it insight?<br><br>
+        Either way, both speak well of your judgment.<br><br>
+        — <a href="https://www.linkedin.com/in/raneem-alharbi-8a711a294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">Raneem Alharbi</a>`,
+        button: 'Click the Button',
+        close: 'Close',
+        toggle: 'العربية'
+      }
+    };
+
+    let currentLang = 'ar';
+
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.body.className = 'lang-' + currentLang;
+      document.getElementById('main-text').innerHTML = texts[currentLang].main;
+      document.getElementById('popup-text').innerHTML = texts[currentLang].popup;
+      document.querySelector('.magic-button').innerHTML = texts[currentLang].button;
+      document.querySelector('.close-btn').innerHTML = texts[currentLang].close;
+      document.querySelector('.lang-toggle').innerHTML = texts[currentLang].toggle;
+
+      const popup = document.getElementById('popup');
+      const popupText = document.getElementById('popup-text');
+
+      if (currentLang === 'ar') {
+        popup.style.direction = 'rtl';
+        popup.style.textAlign = 'center';
+        popupText.style.direction = 'rtl';
+        popupText.style.textAlign = 'center';
+      } else {
+        popup.style.direction = 'ltr';
+        popup.style.textAlign = 'center';
+        popupText.style.direction = 'ltr';
+        popupText.style.textAlign = 'center';
+      }
+    }
+
+    function showPopup() {
+      const popup = document.getElementById('popup');
+      const sequence = document.getElementById('thinking-sequence');
+      const messages = currentLang === 'ar'
+        ? ["أحييك على شجاعتك", "قد تُفاجأ بما ترى", "أمامك ما تُخفي"]
+        : ["I commend your courage", "You may be surprised", "Before you lies what is hidden"];
+
+      let i = 0;
+      sequence.style.opacity = 1;
+      sequence.textContent = messages[i];
+
+      const interval = setInterval(() => {
+        i++;
+        if (i >= messages.length) {
+          clearInterval(interval);
+          sequence.style.opacity = 0;
+          popup.style.display = 'block';
+          setTimeout(() => popup.classList.add('show'), 10);
+          return;
+        }
+        sequence.textContent = messages[i];
+      }, 1500);
+    }
+
+    function hidePopup() {
+      const popup = document.getElementById('popup');
+      popup.classList.remove('show');
+      setTimeout(() => {
+        popup.style.display = 'none';
+      }, 500);
+    }
+
+    function addPaperEffects() {
+      const box = document.querySelector('.mystic-box');
+      
+      for (let i = 0; i < 3; i++) {
+        const stain = document.createElement('div');
+        stain.className = 'ink-stain';
+        stain.style.width = `${50 + Math.random() * 100}px`;
+        stain.style.height = `${30 + Math.random() * 70}px`;
+        stain.style.left = `${Math.random() * 80 + 10}%`;
+        stain.style.top = `${Math.random() * 80 + 10}%`;
+        stain.style.opacity = `${0.02 + Math.random() * 0.06}`;
+        stain.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+        box.appendChild(stain);
+      }
+      
+      const damageLines = document.createElement('div');
+      damageLines.style.position = 'absolute';
+      damageLines.style.top = '0';
+      damageLines.style.left = '0';
+      damageLines.style.width = '100%';
+      damageLines.style.height = '100%';
+      damageLines.style.background = `
+        linear-gradient(90deg, transparent 49%, rgba(120,90,70,0.05) 50%, transparent 51%),
+        linear-gradient(transparent 49%, rgba(120,90,70,0.05) 50%, transparent 51%)`;
+      damageLines.style.backgroundSize = '30px 30px';
+      damageLines.style.pointerEvents = 'none';
+      box.appendChild(damageLines);
+    }
+
+    window.onload = () => {
+      addPaperEffects();
+    };
+  </script>
+</body>
+</html>
